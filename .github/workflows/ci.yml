@@ -1,0 +1,59 @@
+name: GAME TROLL - Continuous Integration
+
+on:
+  push:
+    branches:
+      - dev/game-troll
+      - "feature/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - dev/game-troll
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-troll-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node }} / automated checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    defaults:
+      run:
+        working-directory: TROLL_STODIO_STAGE366_V17_9_215_PAYMENTS_ORDERS_FLEXIBLE
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # package-lock.json is not present yet; use npm install until a reviewed lockfile is committed.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run complete automated test suite
+        run: npm test
+
+      - name: Run offline source and syntax audit
+        run: npm run audit:offline
+
+      - name: Audit database migration safety
+        run: npm run audit:migration-safety
+
+      - name: Audit runtime schema consistency
+        run: npm run audit:schema-consistency
