@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { assertProductionConfig, parseTrustProxy } from '../runtime-config.js';
+
+assert.equal(parseTrustProxy(undefined), 1);
+assert.equal(parseTrustProxy('false'), false);
+assert.equal(parseTrustProxy('true'), true);
+assert.equal(parseTrustProxy('0'), 0);
+assert.equal(parseTrustProxy('2'), 2);
+assert.equal(parseTrustProxy('loopback'), 'loopback');
+assert.doesNotThrow(() => assertProductionConfig({ NODE_ENV: 'test' }));
+const secure = { NODE_ENV: 'production', SESSION_SECRET: 'a'.repeat(48), APP_URL: 'https://gametroll.com', OWNER_USER: 'gameowner', OWNER_EMAIL: 'owner@gametroll.com', OWNER_PASSWORD: 'Secure-owner-pass-2036' };
+assert.doesNotThrow(() => assertProductionConfig(secure));
+assert.throws(() => assertProductionConfig({ ...secure, SESSION_SECRET: 'short' }), /SESSION_SECRET/);
+assert.throws(() => assertProductionConfig({ ...secure, APP_URL: 'http://gametroll.example.org' }), /APP_URL/);
+assert.throws(() => assertProductionConfig({ ...secure, APP_URL: 'https://localhost' }), /APP_URL/);
+assert.throws(() => assertProductionConfig({ ...secure, OWNER_PASSWORD: 'short' }), /OWNER_PASSWORD/);
+assert.throws(() => assertProductionConfig({ ...secure, OWNER_USER: 'x' }), /OWNER_USER/);
+assert.throws(() => assertProductionConfig({ ...secure, OWNER_EMAIL: 'admin@example.test' }), /OWNER_EMAIL/);
+assert.throws(() => assertProductionConfig({ ...secure, OWNER_EMAIL: 'admin@gametroll.example.org' }), /OWNER_EMAIL/);
+console.log('Runtime configuration tests passed: trust-proxy booleans, secret strength, HTTPS URL guards, and rejection of placeholder owner emails.');

@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "requiredTableCount": 72,
+  "runtimeDeclaredTableCount": 73,
+  "missingFromRuntimeSchema": [],
+  "duplicateChecklistEntries": []
+}
+Schema consistency audit passed: every required checker table has a runtime CREATE TABLE declaration.

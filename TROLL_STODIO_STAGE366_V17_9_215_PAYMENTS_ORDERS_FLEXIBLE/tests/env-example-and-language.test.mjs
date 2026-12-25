@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const env = fs.readFileSync(new URL('../.env.example', import.meta.url), 'utf8');
+for (const key of ['NODE_ENV','APP_URL','SESSION_SECRET','OWNER_USER','OWNER_EMAIL','OWNER_PASSWORD','MYSQL_HOST','MYSQL_DATABASE','MYSQL_USER','MYSQL_PASSWORD']) assert.match(env, new RegExp('^'+key+'=', 'm'), `${key} must be documented in .env.example`);
+assert.match(env, /CHANGE_ME/, 'example must use obvious placeholders, not real secrets');
+const manifest = JSON.parse(fs.readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+assert.equal(manifest.lang, 'en'); assert.equal(manifest.dir, 'ltr');
+const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+assert.match(sw, /body:'New notification'/); assert.match(sw, /dir:'ltr',lang:'en'/);
+console.log('Environment template and English/LTR manifest/push checks passed.');

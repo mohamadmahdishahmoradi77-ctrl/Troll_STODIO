@@ -1,0 +1,46 @@
+
+> game-troll-backend@17.9.199 audit:query-index-alignment
+> node scripts/audit-query-index-alignment.mjs
+
+{
+  "ok": true,
+  "mode": "static-audit-no-live-explain",
+  "migrationFiles": 37,
+  "results": [
+    {
+      "name": "orders user history pagination",
+      "queryFound": true,
+      "indexFound": true,
+      "indexCandidate": "orders(user_id, created_at)",
+      "status": "INDEX_PRESENT_EXPLAIN_REQUIRED"
+    },
+    {
+      "name": "user ticket history pagination",
+      "queryFound": true,
+      "indexFound": true,
+      "indexCandidate": "tickets(user_id, created_at)",
+      "status": "INDEX_PRESENT_EXPLAIN_REQUIRED"
+    },
+    {
+      "name": "user review history pagination",
+      "queryFound": true,
+      "indexFound": true,
+      "indexCandidate": "reviews(user_id, created_at)",
+      "status": "INDEX_PRESENT_EXPLAIN_REQUIRED"
+    },
+    {
+      "name": "pack checkout lookup",
+      "queryFound": true,
+      "indexFound": true,
+      "indexCandidate": null,
+      "status": "INDEX_PRESENT_EXPLAIN_REQUIRED"
+    },
+    {
+      "name": "favorite history",
+      "queryFound": true,
+      "indexFound": true,
+      "indexCandidate": null,
+      "status": "INDEX_PRESENT_EXPLAIN_REQUIRED"
+    }
+  ]
+}

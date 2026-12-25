@@ -1,0 +1,14 @@
+
+> game-troll-backend@17.9.199 audit:offline
+> node scripts/offline-audit.mjs
+
+[PASS] Valid JSON: package.json
+[PASS] Valid JSON: manifest.webmanifest
+[INFO] Package game-troll-backend version 17.9.199
+[PASS] JavaScript syntax checked: 258 files
+[PASS] Inline JavaScript syntax checked: 24 blocks across HTML files
+[PASS] HTML static check: 161 IDs, 33 local/remote references
+[NOTE] No root .env file found; .env.example is a template only.
+[NOTE] package-lock.json is absent; use npm install --omit=dev, not npm ci.
+[NOTE] node_modules is absent in this archive; dependency installation and live startup were not tested by this script.
+Offline audit passed. This does not replace live MySQL, cPanel/HTTPS, bot webhook, or payment testing.
