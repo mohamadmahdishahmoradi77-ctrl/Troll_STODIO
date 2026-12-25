@@ -45,3 +45,7 @@ npm run audit:offline
 npm run audit:migration-safety
 npm run audit:schema-consistency
 ```
+
+## Dependency correction
+
+The Web Push package is pinned to the published ESM major version 4.0.0. The backend imports its named exports. CI validates this integration before any merge to the stable branch.
