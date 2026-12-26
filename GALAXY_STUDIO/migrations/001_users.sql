@@ -1,4 +1,4 @@
--- TROLL STODIO baseline migration 001: user identity table.
+-- GALAXY STUDIO baseline migration 001: user identity table.
 -- Reconstructed from the current runtime schema for a complete clean-install sequence.
 -- Idempotent for clean databases; it does not replace backup/schema review for existing databases.
 CREATE TABLE IF NOT EXISTS users (
