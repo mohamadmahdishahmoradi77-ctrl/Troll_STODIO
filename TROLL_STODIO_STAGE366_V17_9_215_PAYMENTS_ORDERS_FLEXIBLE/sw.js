@@ -25,5 +25,5 @@ self.addEventListener('fetch',e=>{
   throw new Error('Network unavailable');
  }));
 });
-self.addEventListener('push',e=>{let data={title:'TROLL STODIO',body:'New notification',url:'/'};try{data=Object.assign(data,e.data?e.data.json():{})}catch{};e.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'/assets/images/icon-192.png',badge:'/assets/images/icon-192.png',data:{url:data.url||'/'},dir:'ltr',lang:'en'}))});
+self.addEventListener('push',e=>{let data={title:'GALAXY STODIO',body:'New notification',url:'/'};try{data=Object.assign(data,e.data?e.data.json():{})}catch{};e.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'/assets/images/icon-192.png',badge:'/assets/images/icon-192.png',data:{url:data.url||'/'},dir:'ltr',lang:'en'}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const url=e.notification.data?.url||'/';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if('focus' in c){c.navigate(url);return c.focus()}}return clients.openWindow(url)}))});
