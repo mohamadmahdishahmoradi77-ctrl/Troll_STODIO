@@ -1,0 +1,5 @@
+
+> game-troll-backend@17.9.199 verify:cpanel
+> node scripts/verify-cpanel.mjs
+
+Set APP_URL=https://your-domain.example

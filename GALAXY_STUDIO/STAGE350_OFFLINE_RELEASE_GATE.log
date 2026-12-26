@@ -1,0 +1,62 @@
+
+> game-troll-backend@17.9.199 audit:offline-release-gate
+> node scripts/offline-release-gate.mjs
+
+{
+  "offlineGatePassed": true,
+  "version": "17.9.199",
+  "requiredFileCount": 12,
+  "missingFiles": [],
+  "migrationCount": 37,
+  "migrationGaps": [],
+  "indexHtmlFiles": [
+    "index.html"
+  ],
+  "blockers": [
+    {
+      "key": "package-lock",
+      "reason": "package-lock.json absent; npm ci cannot be used until lockfile is generated in a network-enabled environment"
+    },
+    {
+      "key": "dependencies",
+      "reason": "node_modules absent in delivery; live startup was not tested"
+    },
+    {
+      "key": "APP_URL",
+      "reason": "production value must be supplied securely in target environment"
+    },
+    {
+      "key": "SESSION_SECRET",
+      "reason": "production value must be supplied securely in target environment"
+    },
+    {
+      "key": "OWNER_USER",
+      "reason": "production value must be supplied securely in target environment"
+    },
+    {
+      "key": "OWNER_EMAIL",
+      "reason": "production value must be supplied securely in target environment"
+    },
+    {
+      "key": "OWNER_PASSWORD",
+      "reason": "production value must be supplied securely in target environment"
+    },
+    {
+      "key": "mysql",
+      "reason": "target MySQL connection is not configured in this offline environment"
+    },
+    {
+      "key": "payment-gateway",
+      "reason": "Zarinpal sandbox/live credentials are not configured"
+    },
+    {
+      "key": "smtp",
+      "reason": "SMTP is not configured"
+    }
+  ],
+  "liveEnvironmentVerified": false,
+  "notes": [
+    "Offline gate does not claim live MySQL, browser, payment, SMTP or Zenit deployment.",
+    "Secrets are never printed."
+  ]
+}

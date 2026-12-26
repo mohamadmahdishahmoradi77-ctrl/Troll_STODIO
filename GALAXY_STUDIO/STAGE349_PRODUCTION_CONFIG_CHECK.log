@@ -1,0 +1,15 @@
+
+> game-troll-backend@17.9.199 verify:production-config
+> node scripts/verify-production-config.mjs
+
+[FAIL] NODE_ENV: required
+[FAIL] APP_URL: required
+[FAIL] SESSION_SECRET: required
+[FAIL] OWNER_USER: required (legacy ADMIN_USER is accepted as fallback)
+[FAIL] OWNER_EMAIL: required (legacy ADMIN_EMAIL is accepted as fallback)
+[FAIL] OWNER_PASSWORD: required (legacy ADMIN_PASSWORD is accepted as fallback)
+[FAIL] MYSQL configuration: set MYSQL_URL or MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD
+[WARN] ZARINPAL_MERCHANT_ID is missing; real payment initiation will not work.
+[WARN] SMTP is not configured; password-reset emails will not be delivered.
+[WARN] VAPID keys are not configured; browser push notifications are disabled.
+Production configuration check failed: 7 issue(s). Secret values were not printed.
