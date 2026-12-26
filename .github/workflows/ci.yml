@@ -3,6 +3,7 @@ name: GAME TROLL - Continuous Integration
 on:
   push:
     branches:
+      - main
       - dev/game-troll
       - "feature/**"
       - "fix/**"
