@@ -13,7 +13,7 @@
 - شاخه پیش‌فرض: `main`
 - پوشه پروژه: `GALAXY_STUDIO/`
 - شاخه توسعه جدید: `dev/galaxy-studio`
-- شاخه قدیمی `dev/game-troll` هنوز وجود دارد.
+- شاخه قدیمی `dev/game-troll` هنوز وجود دارد و با شاخه `main` واگراست: 14 commit جلوتر و 74 commit عقب‌تر از main است. حذف مستقیم آن بدون بررسی/انتقال 14 commit اختصاصی، خطر از دست رفتن تغییرات دارد؛ بنابراین حذف آن فعلاً متوقف شد.
 - هیچ ZIP پروژه‌ای در درخت فعلی main وجود ندارد.
 - workflow موقت بسته‌بندی ZIP حذف شده است؛ طبق تصمیم مالک پروژه، ZIP در این مرحله ساخته نمی‌شود.
 
@@ -36,8 +36,9 @@
 - این بررسی فقط ایستای سورس است؛ تست بصری مرورگر، responsive، تعامل دکمه‌ها و دسترس‌پذیری هنوز انجام نشده است.
 
 ## CI
-- اجرای CI برای آخرین Commit فعلی main با SHA کوتاه `a9edd3c` موفق شده است.
-- لینک: https://github.com/mohamadmahdishahmoradi77-ctrl/GALAXY_STODIO/actions/runs/51981996558
+- اجرای CI برای Commit `a9edd3c` موفق شده است. اجرای CI برای آخرین Commit گزارش `a51de24` هنگام ثبت گزارش هنوز در حال اجرا بود.
+- اجرای موفق قبلی: https://github.com/mohamadmahdishahmoradi77-ctrl/GALAXY_STODIO/actions/runs/51981996558
+- اجرای آخرین Commit: https://github.com/mohamadmahdishahmoradi77-ctrl/GALAXY_STODIO/actions/runs/51982103857
 
 ## موارد باقی‌مانده
 1. اصلاح نام مخزن از `GALAXY_STODIO` به `GALAXY_STUDIO`: نام فعلی مخزن با نام مصوب شرکت یک حرف کم دارد. ابزار GitHub متصل در این نشست عملیات rename repository ارائه نمی‌کند؛ باید از Settings > General > Repository name اصلاح شود.
