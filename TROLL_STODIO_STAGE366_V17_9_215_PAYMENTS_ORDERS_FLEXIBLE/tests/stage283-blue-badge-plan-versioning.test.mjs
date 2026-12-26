@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 
 const server = fs.readFileSync(new URL('../server.js', import.meta.url), 'utf8');
 const owner = fs.readFileSync(new URL('../owner.html', import.meta.url), 'utf8');

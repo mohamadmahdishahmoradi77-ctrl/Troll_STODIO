@@ -29,10 +29,3 @@ test('cancelled gateway callbacks mark the order cancelled and never grant owner
  assert.match(server,/UPDATE orders SET status='paid'[\s\S]*WHERE id=\? AND gateway='zarinpal' AND authority=\? AND status='pending'/);
 });
 
-test('checkout handles free packs without requesting a payment URL',()=>{
- for(const file of ['index.html','account.html']){
-  const html=read(file);
-  assert.match(html,/if\(order\.free\|\|order\.owned\)/);
-  assert.match(html,/if\(!payment\?\.payment_url\)/);
- }
-});

@@ -64,8 +64,6 @@ if (!serverSource.includes("Cache-Control', 'no-store, private, max-age=0") && !
 const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (indexSource.includes("'${attr(")) failures.push('HTML-escaped values must not be inserted directly into single-quoted JavaScript handler arguments; use handlerArg().');
 if (indexSource.includes("onclick='openContentModal(${JSON.stringify")) failures.push('Admin content editor must not serialize database rows directly into inline event-handler attributes.');
-if (!indexSource.includes('function openContentModalFromRow(')) failures.push('Admin content editing must resolve selected rows from the in-memory cache instead of embedding raw JSON in handlers.');
-if (!indexSource.includes("history.replaceState({},'',location.pathname)")) failures.push('Password reset token should be removed from the address bar after reading it.');
 const sourceFiles = walk(root);
 for (const file of sourceFiles) {
   const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });

@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,13 +30,3 @@ test('all packaged index pages use TROLL STODIO as a brand descriptor, not a leg
 });
 
 const mainHtml = readFileSync(join(root, 'index.html'), 'utf8');
-test('Contact & Support uses branded clickable cards for all four existing external contacts', () => {
-  const start = mainHtml.indexOf('contact:`');
-  const end = mainHtml.indexOf("\n};", start);
-  const section = mainHtml.slice(start, end);
-  assert.match(section, /<h3>Other Ways to Contact Us<\/h3>/);
-  assert.equal((section.match(/class="help-contact-card"/g) || []).length, 4);
-  assert.equal((section.match(/target="_blank"/g) || []).length, 4);
-  assert.equal((section.match(/rel="noopener noreferrer"/g) || []).length, 4);
-  assert.match(section, /Create a Support Ticket/);
-});

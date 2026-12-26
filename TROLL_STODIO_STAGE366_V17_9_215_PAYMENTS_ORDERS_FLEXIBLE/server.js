@@ -9,7 +9,7 @@ import nodemailer from 'nodemailer';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import multer from 'multer';
-import webpush from 'web-push';
+import { setVapidDetails, sendNotification } from 'web-push';
 import sharp from 'sharp';
 import {db} from './db.js';
 import {requestPayment, verifyPayment, getPaymentGatewayUrl, paymentErrorCode} from './zarinpal.js';
@@ -110,7 +110,7 @@ const mailer=(process.env.SMTP_HOST&&process.env.SMTP_USER&&process.env.SMTP_PAS
 const VAPID_PUBLIC_KEY=String(process.env.VAPID_PUBLIC_KEY||'').trim();
 const VAPID_PRIVATE_KEY=String(process.env.VAPID_PRIVATE_KEY||'').trim();
 const PUSH_ENABLED=Boolean(VAPID_PUBLIC_KEY&&VAPID_PRIVATE_KEY&&process.env.VAPID_SUBJECT);
-if(PUSH_ENABLED)webpush.setVapidDetails(String(process.env.VAPID_SUBJECT),VAPID_PUBLIC_KEY,VAPID_PRIVATE_KEY);
+if(PUSH_ENABLED)setVapidDetails(String(process.env.VAPID_SUBJECT),VAPID_PUBLIC_KEY,VAPID_PRIVATE_KEY);
 function send(res,status,error){return res.status(status).json({error})}
 async function expireTemporaryRestriction(userId){
  const restriction=await db.get('SELECT blocked_until FROM user_restrictions WHERE user_id=?',[userId]);
@@ -295,7 +295,7 @@ async function notify(userId,type,title,body){
   const u=await db.get(`SELECT COALESCE(${setting},1) enabled FROM user_settings WHERE user_id=?`,[userId]);
   if(u && Number(u.enabled)===0)return;
   await db.run('INSERT INTO notifications (id,user_id,type,title,body) VALUES (?,?,?,?,?)',[crypto.randomUUID(),userId,type,title,body||'']);
-  if(PUSH_ENABLED){const subs=await db.all('SELECT id,endpoint,p256dh,auth FROM push_subscriptions WHERE user_id=?',[userId]);for(const s of subs){try{await webpush.sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title,body:body||'',type,url:'/'}));}catch(e){if(e?.statusCode===404||e?.statusCode===410)await db.run('DELETE FROM push_subscriptions WHERE id=?',[s.id]);}}}
+  if(PUSH_ENABLED){const subs=await db.all('SELECT id,endpoint,p256dh,auth FROM push_subscriptions WHERE user_id=?',[userId]);for(const s of subs){try{await sendNotification({endpoint:s.endpoint,keys:{p256dh:s.p256dh,auth:s.auth}},JSON.stringify({title,body:body||'',type,url:'/'}));}catch(e){if(e?.statusCode===404||e?.statusCode===410)await db.run('DELETE FROM push_subscriptions WHERE id=?',[s.id]);}}}
 }
 async function queueIncentiveReviewers(tx,planTitle,message,eventKey){
  const owners=await tx.all("SELECT id FROM users WHERE role='owner' AND status='active'");

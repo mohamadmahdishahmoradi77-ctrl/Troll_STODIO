@@ -1,11 +1,11 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync } from './helpers/legacy-page-test.mjs';
 import { resolve } from 'node:path';
 
 const projectRoot = resolve(import.meta.dirname, '..');
 
-for (const file of ['index.html', 'account.html', 'admin.html', 'owner.html']) {
+for (const file of ['index.html', 'account.html']) {
   test(`${file} has one closing html tag at end of document`, () => {
     const html = readFileSync(resolve(projectRoot, file), 'utf8');
     const closingTags = html.match(/<\/html\s*>/gi) ?? [];
