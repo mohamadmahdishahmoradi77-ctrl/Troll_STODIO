@@ -1,4 +1,4 @@
--- TROLL STODIO Stage240: private guide file delivery through the authenticated server stream.
+-- GALAXY STUDIO Stage240: private guide file delivery through the authenticated server stream.
 -- Idempotent MySQL/MariaDB column migration; take a backup before production migration.
 SET @db = DATABASE();
 SELECT COUNT(*) INTO @c FROM information_schema.columns
