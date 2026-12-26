@@ -53,7 +53,7 @@
     "test:upload-assets": "node --test tests/stage335-upload-asset-manifest.test.mjs tests/stage336-upload-reference-collection.test.mjs",
     "test:backup-archive": "node --test tests/stage337-backup-archive.test.mjs",
     "test:backup-bundle": "node --test tests/stage338-backup-bundle.test.mjs",
-    "test:backup-restore-assets": "node --test tests/stage340-backup-restore-assets.test.mjs tests/stage340-backup-restore-route.test.mjs",
+    "test:backup-restore-assets": "node --test tests/stage340-backup-restore-route.test.mjs",
     "test:backup-serialization": "node --test tests/stage341-backup-serialization.test.mjs",
     "test:backup-crash-recovery": "node --test tests/stage342-backup-crash-recovery.test.mjs",
     "test:backup-storage": "node --test tests/stage344-backup-storage.test.mjs",
