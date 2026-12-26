@@ -80,7 +80,7 @@ export async function setupTelegramBot(app, { db, requireAuth, startPaymentForUs
       await tx.run('DELETE FROM telegram_bot_links WHERE user_id=? OR chat_id=?', [row.user_id, String(chatId)]);
       await tx.run('INSERT INTO telegram_bot_links (chat_id,user_id) VALUES (?,?)', [String(chatId), row.user_id]);
     });
-    return send(chatId, 'حساب TROLL STODIO با موفقیت به تلگرام متصل شد. ✅', homeKeyboard);
+    return send(chatId, 'حساب GALAXY STODIO با موفقیت به تلگرام متصل شد. ✅', homeKeyboard);
   }
   async function createOrder(chatId, user, packId, eventId) {
     const pack = await db.get("SELECT id,name,price,status,access_level FROM packs WHERE id=? AND status='published' AND access_level='public'", [packId]);
@@ -138,7 +138,7 @@ export async function setupTelegramBot(app, { db, requireAuth, startPaymentForUs
     const [first, ...rest] = raw.split(/\s+/);
     const command = String(first || '').split('@')[0].toLowerCase();
     const arg = rest.join(' ').trim();
-    if (command === '/start' || command === '/help') return send(chatId, 'به TROLL STODIO خوش آمدی 🎮\n\nفرمان‌ها:\n/games — بازی‌ها\n/packs — پک‌ها\n/link کد — اتصال حساب سایت\n/account — حساب متصل‌شده\n/orders — سفارش‌ها\n/buy شناسه_پک — ثبت سفارش\n/newticket موضوع | پیام — پشتیبانی', homeKeyboard);
+    if (command === '/start' || command === '/help') return send(chatId, 'به GALAXY STODIO خوش آمدی 🎮\n\nفرمان‌ها:\n/games — بازی‌ها\n/packs — پک‌ها\n/link کد — اتصال حساب سایت\n/account — حساب متصل‌شده\n/orders — سفارش‌ها\n/buy شناسه_پک — ثبت سفارش\n/newticket موضوع | پیام — پشتیبانی', homeKeyboard);
     if (command === '/games') return showList(chatId, 'games');
     if (command === '/packs') return showList(chatId, 'packs');
     if (command === '/link') return linkAccount(chatId, arg);
