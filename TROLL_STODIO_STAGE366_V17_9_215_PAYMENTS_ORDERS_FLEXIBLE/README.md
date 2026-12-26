@@ -1,6 +1,6 @@
-# GALAXY STODIO
+# GALAXY STUDIO
 
-پلتفرم GALAXY STODIO برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
+پلتفرم GALAXY STUDIO برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
 
 ## وضعیت Production
 - Node.js 20+
