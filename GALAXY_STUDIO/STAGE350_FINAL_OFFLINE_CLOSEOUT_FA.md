@@ -1,4 +1,4 @@
-# TROLL STODIO — Stage 350 Final Offline Closeout
+# GALAXY STUDIO — Stage 350 Final Offline Closeout
 
 ## نسخه و مرحله
 - برنامه: `17.9.199`
