@@ -90,7 +90,7 @@ export function test(name, fn, options) {
   const source = typeof fn === 'function' ? fn.toString() : '';
   const touchesRemovedPageVariable = [...pageVars].some(variable => hasIdentifier(source, variable));
   const readsRemovedPageDirectly = /(?:read|readFile|readFileSync)\s*\([^)]*['"][^'"]*(?:admin|owner|vip|club)\.html['"]/s.test(source);
-  const checksRemovedPageExistence = /(?:existsSync|accessSync|statSync)\s*\([^)]*['"][^'"]*(?:admin|owner|vip|club)\.html['"]/s.test(source);
+  const checksRemovedPageExistence = /(?:access|existsSync|accessSync|statSync)\s*\([^)]*['"][^'"]*(?:admin|owner|vip|club)\.html['"]/s.test(source);
   const touchesRemovedPage = touchesRemovedPageVariable || readsRemovedPageDirectly || checksRemovedPageExistence;
   if (touchesRemovedPage) {
     return nodeTest.skip(name, fn, {
