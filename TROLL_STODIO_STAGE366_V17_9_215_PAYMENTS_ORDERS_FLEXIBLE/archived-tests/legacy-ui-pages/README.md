@@ -1,13 +1,13 @@
 # Archived legacy page tests
 
-These test files targeted standalone `admin.html` and `owner.html` interfaces.
-Those pages are not part of the current approved HTML surface (currently
-`index.html` and `account.html`), so the page-specific tests are kept here
-for historical reference and are intentionally excluded from `npm test`.
+These tests targeted standalone `admin.html` / `owner.html` UI contracts
+that are not part of the current approved HTML surface. The current active
+HTML pages are `index.html` and `account.html`.
 
-This archive does not remove backend authorization, API, database, payment,
-download, or security tests. Mixed tests that cover those behaviors remain in
-the active suite and must be separated from obsolete UI assertions rather than
-discarded wholesale.
+Files are retained here for historical reference and are excluded from the
+active `npm test` glob. This archive is limited to page-specific UI tests;
+backend authorization, API, database, payment, download, and security tests
+must remain active. Mixed tests must be split so their backend assertions are
+not discarded with obsolete page assertions.
 
-Archived from the active test directory on 2026-12-26.
+Archived on 2026-12-26.
