@@ -1,4 +1,4 @@
-const CACHE='troll-stodio-v20';
+const CACHE='galaxy-studio-v21';
 const CORE=['/','/index.html','/club.html','/assets/images/logo.jpg','/assets/images/game-troll-text.png','/assets/images/hero.jpg','/assets/images/last-of-us.jpg','/assets/images/icon-192.png','/assets/images/icon-512.png','/manifest.webmanifest','/assets/club/currency/gt-coin.svg','/assets/club/currency/xp-crystal.svg','/assets/club/badges/blue-badge.svg','/assets/club/levels/level-emblem.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting()});
