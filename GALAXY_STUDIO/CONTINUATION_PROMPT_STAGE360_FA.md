@@ -1,4 +1,4 @@
-# پرامپت ادامه پروژه GAME TROLL — پس از Stage 360
+# پرامپت ادامه پروژه STELLAR GAME — پس از Stage 360
 
 مبنای واقعی: `GAME_TROLL_STAGE360_V17_9_209.zip`، نسخه `17.9.209`.
 
