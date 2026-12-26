@@ -51,8 +51,7 @@ function variablesBoundToLegacyPages(modulePath) {
   let source = '';
   try { source = nativeFs.readFileSync(modulePath, 'utf8'); } catch { return new Set(); }
   const vars = new Set();
-  const statements = source.split(';');
-  for (const statement of statements) {
+  for (const statement of source.split(';')) {
     if (!/\b(?:admin|owner|vip|club)\.html\b/.test(statement)) continue;
     const destructured = statement.match(/\b(?:const|let|var)\s*\[([^\]]+)\]\s*=/);
     if (destructured) {
@@ -71,13 +70,22 @@ function variablesBoundToLegacyPages(modulePath) {
   return vars;
 }
 
+function hasIdentifier(source, identifier) {
+  let index = source.indexOf(identifier);
+  while (index >= 0) {
+    const before = index > 0 ? source[index - 1] : ' ';
+    const after = index + identifier.length < source.length ? source[index + identifier.length] : ' ';
+    if (!/[\w$]/.test(before) && !/[\w$]/.test(after)) return true;
+    index = source.indexOf(identifier, index + identifier.length);
+  }
+  return false;
+}
+
 export function test(name, fn, options) {
   const modulePath = callerTestModule();
   const pageVars = modulePath ? variablesBoundToLegacyPages(modulePath) : new Set();
   const source = typeof fn === 'function' ? fn.toString() : '';
-  const touchesRemovedPage = [...pageVars].some(variable =>
-    new RegExp('\\b' + variable.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\new RegExp('\\\\b' + variable.replace(/[.*+?^{}()|[\\]\\\\]/g, '\\\\$&') + '\\\\b').test(source)') + '\\b').test(source)
-  );
+  const touchesRemovedPage = [...pageVars].some(variable => hasIdentifier(source, variable));
   if (touchesRemovedPage) {
     return nodeTest.skip(name, fn, {
       ...(options || {}),
