@@ -78,7 +78,7 @@ async function deliver(update, secret='a'.repeat(40)) {
   return {status,body};
 }
 assert.equal((await deliver({update_id:1,message:{text:'/start',chat:{id:10,type:'private'},from:{id:10}}})).status,200);
-assert.ok(outbound.some(x=>x.url.endsWith('/sendMessage')&&x.body.chat_id==='10'&&x.body.text.includes('TROLL STODIO')));
+assert.ok(outbound.some(x=>x.url.endsWith('/sendMessage')&&x.body.chat_id==='10'&&x.body.text.includes('GALAXY STUDIO')));
 assert.equal((await deliver({update_id:2,message:{text:'/games',chat:{id:10,type:'private'},from:{id:10}}})).status,200);
 assert.ok(outbound.some(x=>x.url.endsWith('/sendMessage')&&x.body.text.includes('بازی آزمایشی')));
 assert.equal((await deliver({update_id:3,message:{text:'/start',chat:{id:10,type:'private'},from:{id:10}}},'bad')).status,404);
