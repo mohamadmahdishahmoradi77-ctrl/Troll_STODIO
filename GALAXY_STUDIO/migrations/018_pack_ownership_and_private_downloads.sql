@@ -1,4 +1,4 @@
--- TROLL STODIO Stage 221: durable pack ownership, multi-pack tutorials, private game downloads.
+-- GALAXY STUDIO Stage 221: durable pack ownership, multi-pack tutorials, private game downloads.
 -- MySQL/MariaDB; safe for repeated execution. Back up existing data before manual upgrades.
 CREATE TABLE IF NOT EXISTS tutorial_packs (
   pack_id VARCHAR(191) NOT NULL,
