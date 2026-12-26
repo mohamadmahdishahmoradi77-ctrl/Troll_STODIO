@@ -134,7 +134,7 @@ export async function setupRubikaBot(app, { db, requireAuth, startPaymentForUser
 
   async function home(chatId, senderId = chatId) {
     const admin = await isAdmin(chatId, senderId);
-    await send(chatId, `سلام به GALAXY STODIO خوش اومدی 🎮\n\nاز منو یکی از بخش‌ها رو انتخاب کن.\n${enabled ? '' : 'نکته: تنظیمات کامل ربات هنوز روی سرور فعال نشده است.'}`, mainRows(admin));
+    await send(chatId, `سلام به GALAXY STUDIO خوش اومدی 🎮\n\nاز منو یکی از بخش‌ها رو انتخاب کن.\n${enabled ? '' : 'نکته: تنظیمات کامل ربات هنوز روی سرور فعال نشده است.'}`, mainRows(admin));
   }
 
   async function showList(chatId, kind) {
@@ -179,7 +179,7 @@ export async function setupRubikaBot(app, { db, requireAuth, startPaymentForUser
 
   async function showAccount(chatId) {
     const user = await linkedUser(chatId);
-    if (!user) return send(chatId, 'برای اتصال حساب، وارد سایت GALAXY STODIO شو و از صفحهٔ پروفایل گزینهٔ «اتصال روبیکا» را بزن؛ کد یک‌بارمصرف را اینجا با دستور زیر بفرست:\n/link کد', [[['home', '🏠 منوی اصلی']]]);
+    if (!user) return send(chatId, 'برای اتصال حساب، وارد سایت GALAXY STUDIO شو و از صفحهٔ پروفایل گزینهٔ «اتصال روبیکا» را بزن؛ کد یک‌بارمصرف را اینجا با دستور زیر بفرست:\n/link کد', [[['home', '🏠 منوی اصلی']]]);
     const [orders, tickets] = await Promise.all([
       db.get('SELECT COUNT(*) count FROM orders WHERE user_id=?', [user.id]),
       db.get('SELECT COUNT(*) count FROM tickets WHERE user_id=?', [user.id])
