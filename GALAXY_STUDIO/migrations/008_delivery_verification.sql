@@ -1,4 +1,4 @@
--- TROLL STODIO — Delivery verification / contact routing
+-- GALAXY STUDIO — Delivery verification / contact routing
 -- Safe to run more than once on MySQL/MariaDB.
 SET @db = DATABASE();
 
