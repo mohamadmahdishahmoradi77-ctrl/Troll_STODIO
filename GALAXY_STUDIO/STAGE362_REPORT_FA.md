@@ -1,4 +1,4 @@
-# گزارش اجرایی Stage 362 — GAME TROLL CLUB
+# گزارش اجرایی Stage 362 — STELLAR GAME CLUB
 
 - نسخه: `17.9.211`
 - مبنای ورودی: `GAME_TROLL_STAGE361_V17_9_210_NO_OLD_CLUB_HTML.zip`
