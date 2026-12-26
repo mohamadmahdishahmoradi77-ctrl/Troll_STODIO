@@ -1,18 +1,18 @@
-# گزارش مهاجرت نام برندها — GALAXY STODIO
+# گزارش مهاجرت نام برندها — GALAXY STUDIO
 
 **شاخه‌ها:** `dev/game-troll` و `main`  
 **وضعیت:** تغییرات متنی ثبت شده؛ آزمون اجرایی کامل هنوز انجام نشده است.
 
 ## ساختار تأییدشده
 
-- شرکت مادر: **GALAXY STODIO**
+- شرکت مادر: **GALAXY STUDIO**
 - حوزه گیم: **STELLAR GAME**
 - حوزه ویدیو: **NOVA MOVIE**
 - باشگاه: **STAR CLUB**
 
 ## فایل‌های جاری به‌روزشده
 
-در هر دو شاخه، متن نمایشی نام شرکت مادر از `TROLL STODIO` به `GALAXY STODIO` تغییر کرد:
+در هر دو شاخه، متن نمایشی نام شرکت مادر از `GALAXY STUDIO` به `GALAXY STUDIO` تغییر کرد:
 
 - `index.html` — ۶ جایگزینی
 - `account.html` — ۵۴ جایگزینی
@@ -24,7 +24,7 @@
 
 - `README.md`
 - `docs/PROJECT_OVERVIEW_FA.md`
-- `BRAND_RENAME_TROLL_STODIO_FA.md` (به‌روزرسانی و ارجاع به ساختار جدید)
+- `BRAND_RENAME_TROLL_STUDIO_FA.md` (به‌روزرسانی و ارجاع به ساختار جدید)
 - `docs/BRAND_ARCHITECTURE_FA.md` (سند مرجع جدید)
 
 ## مواردی که عمداً تغییر داده نشدند
