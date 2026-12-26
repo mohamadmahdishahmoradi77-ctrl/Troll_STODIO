@@ -1,4 +1,4 @@
-# TROLL STODIO — Final Offline Verification (V38)
+# GALAXY STUDIO — Final Offline Verification (V38)
 
 Release: `17.7.1-cpanel-zenit`
 
