@@ -11,3 +11,11 @@ must remain active. Mixed tests must be split so their backend assertions are
 not discarded with obsolete page assertions.
 
 Archived on 2026-12-26.
+
+Additional files archived on 2026-12-26 at the project owner's direction:
+- `inline-image-error-handling.test.mjs`
+- `no-render-fallback.test.mjs`
+- `pack-platform-renderer.test.mjs`
+- `password-recovery-ui.test.mjs`
+- `owner-page-stage92.test.mjs`
+- `owner-media-library-stage130.test.mjs`
