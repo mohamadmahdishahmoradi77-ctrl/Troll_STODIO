@@ -1,4 +1,4 @@
--- TROLL STODIO Stage 224: preserve content access acquired through a paid pack.
+-- GALAXY STUDIO Stage 224: preserve content access acquired through a paid pack.
 -- MySQL/MariaDB; take a database backup before manual upgrade.
 CREATE TABLE IF NOT EXISTS pack_content_entitlements (
   user_id VARCHAR(191) NOT NULL,
