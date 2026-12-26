@@ -56,7 +56,7 @@ function variablesBoundToLegacyPages(modulePath) {
     const destructured = statement.match(/\b(?:const|let|var)\s*\[([^\]]+)\]\s*=/);
     if (destructured) {
       const names = destructured[1].split(',').map(x => x.trim());
-      const files = [...statement.matchAll(/['"][^'"]*?([A-Za-z0-9_-]+\.html)['"]/g)].map(m => m[1]);
+      const files = [...statement.matchAll(/['"][^'"]*?([A-Za-z0-9_-]+\.(?:html|js|mjs|sql|json|md|css))['"]/g)].map(m => m[1]);
       for (let i = 0; i < Math.min(names.length, files.length); i++) {
         if (isLegacyPage(files[i])) vars.add(names[i]);
       }
