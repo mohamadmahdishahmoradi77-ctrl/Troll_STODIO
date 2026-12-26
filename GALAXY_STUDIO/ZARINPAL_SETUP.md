@@ -1,4 +1,4 @@
-# TROLL STODIO — ZarinPal setup
+# GALAXY STUDIO — ZarinPal setup
 
 این نسخه اتصال زرین‌پال را روی سیستم سفارش فعلی اضافه می‌کند. قیمت پک‌ها در Database به تومان ذخیره می‌شود و در صورت `ZARINPAL_CURRENCY=toman` قبل از ارسال به درگاه به ریال تبدیل می‌شود.
 
