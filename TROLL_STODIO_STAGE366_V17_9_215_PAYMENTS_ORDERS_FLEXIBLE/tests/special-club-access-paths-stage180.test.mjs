@@ -1,7 +1,7 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import { readFileSync } from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
+import { readFileSync } from './helpers/legacy-page-test.mjs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const menuStart = html.indexOf('<div class="mega" id="megaMenu"');
