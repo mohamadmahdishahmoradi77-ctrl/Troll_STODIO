@@ -1,4 +1,4 @@
--- TROLL STODIO Stage259: align user-owned history pagination queries with composite indexes.
+-- GALAXY STUDIO Stage259: align user-owned history pagination queries with composite indexes.
 -- MySQL/MariaDB. Idempotent and avoids duplicate indexes when an equivalent leading-column
 -- index already exists. Take a database backup before applying to an existing production DB.
 
