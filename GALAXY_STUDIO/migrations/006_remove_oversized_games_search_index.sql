@@ -1,4 +1,4 @@
--- TROLL STODIO MySQL compatibility migration.
+-- GALAXY STUDIO MySQL compatibility migration.
 -- Removes the legacy games search index whose utf8mb4 key length can exceed InnoDB limits.
 -- Safe to run repeatedly on MySQL 8+.
 SET @gt_idx_exists := (
