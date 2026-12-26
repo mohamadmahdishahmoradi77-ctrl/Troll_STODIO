@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const read = p => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 
 test('homepage omits Special Club, VIP and incentive promotions while their dedicated pages remain available', () => {
