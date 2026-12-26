@@ -1,4 +1,4 @@
--- TROLL STODIO MySQL complete schema alignment.
+-- GALAXY STUDIO MySQL complete schema alignment.
 -- Safe to run after 001/002: every object uses IF NOT EXISTS.
 -- IMPORTANT: back up the target database before production migration.
 
