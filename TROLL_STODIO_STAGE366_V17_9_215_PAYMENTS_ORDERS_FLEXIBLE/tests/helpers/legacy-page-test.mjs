@@ -62,9 +62,12 @@ function variablesBoundToLegacyPages(modulePath) {
       }
       continue;
     }
-    const single = statement.match(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/);
-    const page = statement.match(/['"][^'"]*?([A-Za-z0-9_-]+\.html)['"]/);
-    if (single && page && isLegacyPage(page[1])) vars.add(single[1]);
+    const body = statement.replace(/^\s*(?:const|let|var)\s+/, '');
+    const assignments = /(?:^|,)\s*([A-Za-z_$][\w$]*)\s*=\s*([\s\S]*?)(?=,\s*[A-Za-z_$][\w$]*\s*=|$)/g;
+    for (const assignment of body.matchAll(assignments)) {
+      const page = assignment[2].match(/['"][^'"]*?([A-Za-z0-9_-]+\.html)['"]/);
+      if (page && isLegacyPage(page[1])) vars.add(assignment[1]);
+    }
   }
   missingVarsByModule.set(modulePath, vars);
   return vars;
