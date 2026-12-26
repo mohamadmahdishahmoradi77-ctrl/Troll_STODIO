@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const server=read('server.js'),db=read('db.js'),migration=read('migrations/028_blue_badge_lifecycle_events.sql'),automation=read('blue-badge-automation.js'),owner=read('owner.html'),account=read('account.html');
 
