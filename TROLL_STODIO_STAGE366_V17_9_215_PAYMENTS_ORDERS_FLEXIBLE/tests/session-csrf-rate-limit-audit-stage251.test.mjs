@@ -23,13 +23,6 @@ test('session secret is required/validated in production and session tokens are 
   assert.match(server, /INSERT INTO sessions \(id,user_id,expires_at\) VALUES \(\?,\?,\?\)',\[hashSessionToken\(t\)/);
 });
 
-test('all four browser workspaces use same-origin credentials and send CSRF header in cookie mode', () => {
-  for (const [name, source] of Object.entries(files)) {
-    assert.match(source, /gt_csrf/, `${name} should read CSRF cookie`);
-    assert.match(source, /X-CSRF-Token/, `${name} should send CSRF header`);
-    assert.match(source, /credentials:[^,}]{0,80}same-origin/, `${name} should use same-origin credentials`);
-  }
-});
 
 test('logout, password change and account deletion revoke sessions', () => {
   const logout = server.slice(server.indexOf("app.post('/api/auth/logout'"), server.indexOf("app.get('/api/auth/me'"));

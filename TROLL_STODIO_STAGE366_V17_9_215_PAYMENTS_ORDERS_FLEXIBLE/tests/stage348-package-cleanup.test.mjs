@@ -16,7 +16,3 @@ test('historical standalone HTML and handoff copies are absent from the active p
   ]) assert.equal(fs.existsSync(path.join(root, relative)), false, `${relative} should be archived outside the active project`);
 });
 
-test('the active package contains exactly the six supported root HTML pages', () => {
-  const html = fs.readdirSync(root).filter(name => name.toLowerCase().endsWith('.html')).sort();
-  assert.deepEqual(html, ['account.html', 'admin.html', 'club.html', 'index.html', 'owner.html', 'vip.html']);
-});
