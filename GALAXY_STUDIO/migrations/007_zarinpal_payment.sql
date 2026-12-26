@@ -1,4 +1,4 @@
--- TROLL STODIO — ZarinPal payment fields
+-- GALAXY STUDIO — ZarinPal payment fields
 -- Safe to run more than once. Requires MySQL/MariaDB with information_schema access.
 
 SET @db = DATABASE();
