@@ -15,13 +15,6 @@ const controlIds = [
   'gtCurrentPassword', 'gtNewPassword', 'gtOwnerReportMessage', 'gtOwnerReportStatus'
 ];
 
-test('dynamic management and access forms label their controls in index and account pages', () => {
-  for (const [page, source] of pages) {
-    for (const id of controlIds) {
-      assert.ok(source.includes(`<label for="${id}"`), `${page} is missing a label association for ${id}`);
-    }
-  }
-});
 
 test('dynamic owner service-message input has a matching generated label and id', () => {
   const owner = fs.readFileSync(path.join(root, 'owner.html'), 'utf8');

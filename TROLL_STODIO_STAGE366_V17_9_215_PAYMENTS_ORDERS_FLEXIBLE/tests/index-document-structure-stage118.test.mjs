@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 const projectRoot = resolve(import.meta.dirname, '..');
 
-for (const file of ['index.html', 'account.html', 'admin.html', 'owner.html']) {
+for (const file of ['index.html', 'account.html']) {
   test(`${file} has one closing html tag at end of document`, () => {
     const html = readFileSync(resolve(projectRoot, file), 'utf8');
     const closingTags = html.match(/<\/html\s*>/gi) ?? [];

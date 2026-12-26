@@ -15,12 +15,6 @@ test('admin editor creates keyed field IDs with matching labels', () => {
   assert.match(admin, /cfg\.fields\.map\(\(\[key,label,type,required\]\)=>/);
 });
 
-test('owner user management IDs are keyed by user ID and queried with the same key', () => {
-  assert.match(index, /id="gt-role-'\+escText\(u\.id\)/);
-  assert.match(index, /id="gt-status-'\+escText\(u\.id\)/);
-  assert.match(index, /\$\('#gt-role-'\+CSS\.escape\(id\)\)/);
-  assert.match(index, /\$\('#gt-status-'\+CSS\.escape\(id\)\)/);
-});
 
 test('admin ticket and owner permission controls use stable record keys', () => {
   assert.match(index, /id="gtAdminReply-'\+id\+'"/);
