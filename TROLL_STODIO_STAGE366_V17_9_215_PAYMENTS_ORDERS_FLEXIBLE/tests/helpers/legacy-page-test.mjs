@@ -76,7 +76,7 @@ export function test(name, fn, options) {
   const pageVars = modulePath ? variablesBoundToLegacyPages(modulePath) : new Set();
   const source = typeof fn === 'function' ? fn.toString() : '';
   const touchesRemovedPage = [...pageVars].some(variable =>
-    new RegExp('\\\\b' + variable.replace(/[.*+?^{}()|[\\]\\\\]/g, '\\\\$&') + '\\\\b').test(source)
+    new RegExp('\\b' + variable.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\new RegExp('\\\\b' + variable.replace(/[.*+?^{}()|[\\]\\\\]/g, '\\\\$&') + '\\\\b').test(source)') + '\\b').test(source)
   );
   if (touchesRemovedPage) {
     return nodeTest.skip(name, fn, {
