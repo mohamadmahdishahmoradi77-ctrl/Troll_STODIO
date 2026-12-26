@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const html=fs.readFileSync(new URL('../club.html',import.meta.url),'utf8');
 const server=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
 const gate=fs.readFileSync(new URL('../scripts/offline-release-gate.mjs',import.meta.url),'utf8');

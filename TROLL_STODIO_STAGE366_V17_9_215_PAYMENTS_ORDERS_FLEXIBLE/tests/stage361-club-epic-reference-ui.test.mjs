@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync } from './helpers/legacy-page-test.mjs';
 const html=readFileSync(new URL('../club.html',import.meta.url),'utf8');
 test('club shell uses the horizontal storefront-style navigation rather than a fixed dashboard sidebar',()=>{
  assert.match(html,/<nav class="club-nav" id="sideNav"/);
