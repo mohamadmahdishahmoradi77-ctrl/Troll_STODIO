@@ -1,4 +1,4 @@
-name: GAME TROLL - Continuous Integration
+name: GALAXY STUDIO - Continuous Integration
 
 on:
   push:
@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: game-troll-ci-${{ github.workflow }}-${{ github.ref }}
+  group: galaxy-studio-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,7 +32,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: TROLL_STODIO_STAGE366_V17_9_215_PAYMENTS_ORDERS_FLEXIBLE
+        working-directory: GALAXY_STUDIO
 
     steps:
       - name: Checkout repository
