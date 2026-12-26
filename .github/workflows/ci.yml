@@ -50,10 +50,13 @@ jobs:
         run: npm test
 
       - name: Run offline source and syntax audit
+        if: always()
         run: npm run audit:offline
 
       - name: Audit database migration safety
+        if: always()
         run: npm run audit:migration-safety
 
       - name: Audit runtime schema consistency
+        if: always()
         run: npm run audit:schema-consistency
