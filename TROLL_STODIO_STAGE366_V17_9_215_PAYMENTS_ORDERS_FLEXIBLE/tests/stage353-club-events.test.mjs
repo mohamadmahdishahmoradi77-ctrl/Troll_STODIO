@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const server=read('server.js'),db=read('db.js'),club=read('tests/fixtures/club-legacy-stage358.fixture'),owner=read('owner.html'),migration=read('migrations/038_club_events.sql');
 const regStart=server.indexOf("app.post('/api/club/events/:id/register',requireAuth");
