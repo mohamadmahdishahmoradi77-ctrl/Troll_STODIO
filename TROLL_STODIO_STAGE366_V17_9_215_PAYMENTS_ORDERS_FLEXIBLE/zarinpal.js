@@ -56,7 +56,7 @@ export async function requestPayment({ amount, callbackUrl, description, metadat
     merchant_id: c.merchantId,
     amount: amountToRial(amount),
     callback_url: callbackUrl,
-    description: String(description || 'خرید پک TROLL STODIO').slice(0, 255),
+    description: String(description || 'خرید پک GALAXY STUDIO').slice(0, 255),
     metadata
   };
   const result = await postJson(`${c.apiBase}/request.json`, payload);
