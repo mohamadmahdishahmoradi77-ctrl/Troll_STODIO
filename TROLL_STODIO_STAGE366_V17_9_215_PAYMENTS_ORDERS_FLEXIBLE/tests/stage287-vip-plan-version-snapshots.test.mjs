@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const server=fs.readFileSync(new URL('../server.js',import.meta.url),'utf8');
 const db=fs.readFileSync(new URL('../db.js',import.meta.url),'utf8');
 const migration=fs.readFileSync(new URL('../migrations/030_vip_plan_versions_and_grant_snapshots.sql',import.meta.url),'utf8');
