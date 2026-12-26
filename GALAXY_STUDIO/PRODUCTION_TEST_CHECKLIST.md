@@ -1,4 +1,4 @@
-# TROLL STODIO V11 Production Test Checklist
+# GALAXY STUDIO V11 Production Test Checklist
 
 ## Core
 - [ ] Chrome Android: login, purchase, payment callback, delivery, profile history
