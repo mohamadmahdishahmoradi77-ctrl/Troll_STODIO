@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 import path from 'node:path';
 const read = name => fs.readFileSync(new URL('../'+name, import.meta.url), 'utf8');
 
