@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile } from './helpers/legacy-page-test.mjs';
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const account=await readFile(new URL('../account.html',import.meta.url),'utf8');
 const owner=await readFile(new URL('../owner.html',import.meta.url),'utf8');
