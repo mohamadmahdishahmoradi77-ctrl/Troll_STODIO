@@ -1,4 +1,4 @@
-# ادامه GAME TROLL پس از Stage 358
+# ادامه STELLAR GAME پس از Stage 358
 
 نسخه `17.9.207` · آخرین Stage `358` · مقصد cPanel/LiteSpeed/Node.js/Express/MySQL روی Zenit (هاست هنوز آماده/خریداری نشده).
 
