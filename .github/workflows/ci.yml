@@ -46,6 +46,15 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Export npm-generated lockfile for review
+        if: matrix.node == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-npm-lockfile
+          path: TROLL_STODIO_STAGE366_V17_9_215_PAYMENTS_ORDERS_FLEXIBLE/package-lock.json
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Run complete automated test suite
         run: npm test
 
