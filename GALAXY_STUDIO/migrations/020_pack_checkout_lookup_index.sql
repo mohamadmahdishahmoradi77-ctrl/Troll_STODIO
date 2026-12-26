@@ -1,4 +1,4 @@
--- TROLL STODIO Stage232: speed up existing-pack ownership and pending checkout lookups.
+-- GALAXY STUDIO Stage232: speed up existing-pack ownership and pending checkout lookups.
 -- MySQL/MariaDB; safe to re-run. Back up before manual production migrations.
 SET @db = DATABASE();
 SELECT COUNT(*) INTO @c FROM information_schema.statistics
