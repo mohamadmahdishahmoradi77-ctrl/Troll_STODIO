@@ -49,7 +49,7 @@ export async function startZarinpalPayment({ db, user, orderId, requestPayment, 
       const payment = await requestPayment({
         amount: Number(order.amount),
         callbackUrl: `${callbackBase}/api/payments/zarinpal/callback`,
-        description: order.item_type === 'vip' ? `خرید/تمدید VIP ${order.item_name || 'TROLL STODIO'}` : `خرید پک ${order.item_name || 'TROLL STODIO'}`,
+        description: order.item_type === 'vip' ? `خرید/تمدید VIP ${order.item_name || 'GALAXY STUDIO'}` : `خرید پک ${order.item_name || 'GALAXY STUDIO'}`,
         metadata: { email: String(user.email || ''), mobile: String(user.mobile || '') }
       });
       const saved = await db.run("UPDATE orders SET gateway='zarinpal',authority=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND user_id=? AND status='pending' AND authority=?", [payment.authority, order.id, user.id, initAuthority]);
