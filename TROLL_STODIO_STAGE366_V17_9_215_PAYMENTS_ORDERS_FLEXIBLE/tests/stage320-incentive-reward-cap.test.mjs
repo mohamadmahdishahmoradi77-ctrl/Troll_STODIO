@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
 const server=read('../server.js'),db=read('../db.js'),owner=read('../owner.html'),club=read('fixtures/club-legacy-stage358.fixture'),account=read('../account.html'),migration=read('../migrations/035_incentive_plan_reward_cap.sql');
 const automaticStart=server.indexOf('async function issueAutomaticIncentiveReward');

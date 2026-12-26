@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
 const server=read('../server.js'),db=read('../db.js'),owner=read('../owner.html');
 const migration=read('../migrations/033_club_store_item_scheduling.sql');
