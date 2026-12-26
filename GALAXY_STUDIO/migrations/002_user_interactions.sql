@@ -1,4 +1,4 @@
--- TROLL STODIO baseline migration 002: user interaction tables required by migration 003.
+-- GALAXY STUDIO baseline migration 002: user interaction tables required by migration 003.
 -- Reconstructed from the current runtime schema to complete the clean-install sequence.
 -- Idempotent table creation; inspect and back up any existing database before upgrades.
 CREATE TABLE IF NOT EXISTS favorites (
