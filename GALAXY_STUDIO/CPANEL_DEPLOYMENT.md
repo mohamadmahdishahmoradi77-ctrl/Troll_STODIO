@@ -1,4 +1,4 @@
-# TROLL STODIO — Production on cPanel + Node.js + LiteSpeed + MySQL
+# GALAXY STUDIO — Production on cPanel + Node.js + LiteSpeed + MySQL
 
 این بسته مخصوص هاست Node.js زنیت با **cPanel + LiteSpeed + MySQL** آماده شده است. Render برای اجرای Production این نسخه لازم نیست.
 
@@ -20,7 +20,7 @@
 3. User را به دیتابیس با **ALL PRIVILEGES** متصل کنید.
 4. نام واقعی دیتابیس و کاربر cPanel معمولاً با پیشوند حساب ساخته می‌شود؛ همان نام واقعی را در Environment Variables وارد کنید.
 
-این پلن یک دیتابیس دارد و برای TROLL STODIO کافی است.
+این پلن یک دیتابیس دارد و برای GALAXY STUDIO کافی است.
 
 ## 3) ساخت Node.js Application
 
@@ -28,7 +28,7 @@
 
 - Node.js version: `20` یا بالاتر
 - Application mode: `Production`
-- Application root: پوشه پروژه، مثلاً `TROLL STODIO`
+- Application root: پوشه پروژه، مثلاً `GALAXY STUDIO`
 - Application URL: دامنه اصلی سایت
 - Startup file: `server.js`
 
