@@ -8,13 +8,13 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const ownerPath = join(root, 'owner.html');
 const owner = existsSync(ownerPath) ? readFileSync(ownerPath, 'utf8') : null;
 
-test('owner console uses the selected TROLL STODIO Owner display label while retaining real session identity', { skip: !owner }, () => {
-  assert.match(owner, /<title>TROLL STODIO Owner · Owner Console<\/title>/);
-  assert.match(owner, /TROLL STODIO OWNER · OWNER CONTROL CENTER/);
-  assert.match(owner, /TROLL STODIO Owner · Signed in as '\+\(user\.username\|\|user\.email\|\|'Owner'\)/);
+test('owner console uses the selected GALAXY STUDIO Owner display label while retaining real session identity', { skip: !owner }, () => {
+  assert.match(owner, /<title>GALAXY STUDIO Owner · Owner Console<\/title>/);
+  assert.match(owner, /GALAXY STUDIO OWNER · OWNER CONTROL CENTER/);
+  assert.match(owner, /GALAXY STUDIO Owner · Signed in as '\+\(user\.username\|\|user\.email\|\|'Owner'\)/);
 });
 
-test('all packaged index pages use TROLL STODIO as a brand descriptor, not a legal-company claim', () => {
+test('all packaged index pages use GALAXY STUDIO as a brand descriptor, not a legal-company claim', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
     return entry.isDirectory() ? walk(path) : entry.name === 'index.html' ? [path] : [];
@@ -24,8 +24,8 @@ test('all packaged index pages use TROLL STODIO as a brand descriptor, not a leg
   assert.ok(pages[0].endsWith('index.html'), 'The remaining index page must be the active root index.html');
   for (const path of pages) {
     const html = readFileSync(path, 'utf8');
-    assert.match(html, /TROLL STODIO/ , `Missing TROLL STODIO brand identity in ${path}`);
-    assert.doesNotMatch(html, /GAME\s*TROLL/i, `Legacy brand identity remains in ${path}`);
+    assert.match(html, /GALAXY STUDIO/ , `Missing GALAXY STUDIO brand identity in ${path}`);
+    assert.doesNotMatch(html, /STELLAR\s+GAME/i, `Legacy brand identity remains in ${path}`);
   }
 });
 
