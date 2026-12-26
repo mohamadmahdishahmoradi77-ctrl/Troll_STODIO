@@ -1,6 +1,6 @@
-# TROLL STODIO
+# GALAXY STODIO
 
-پلتفرم TROLL STODIO برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
+پلتفرم GALAXY STODIO برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
 
 ## وضعیت Production
 - Node.js 20+
