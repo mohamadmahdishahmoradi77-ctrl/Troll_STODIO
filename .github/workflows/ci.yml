@@ -45,7 +45,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Run complete automated test suite
+      - name: Run automated tests (report skipped legacy-page checks)
         run: npm test
 
       - name: Run offline source and syntax audit
