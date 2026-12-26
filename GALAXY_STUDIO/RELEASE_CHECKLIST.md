@@ -1,4 +1,4 @@
-# TROLL STODIO — Zenit Release Checklist
+# GALAXY STUDIO — Zenit Release Checklist
 
 ## Before upload
 - Create the MySQL database and user in cPanel.
