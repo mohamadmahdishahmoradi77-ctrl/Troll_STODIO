@@ -1,6 +1,7 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { readFileSync } from './helpers/legacy-page-test.mjs';
 const html=readFileSync(new URL('../club.html',import.meta.url),'utf8');
 test('Stage 362 keeps ADM horizontal navigation and the seven approved club sections',()=>{
  for(const p of ['home','assets','progress','incentives','store','community','help'])assert.ok(html.includes(`data-page="${p}"`));
