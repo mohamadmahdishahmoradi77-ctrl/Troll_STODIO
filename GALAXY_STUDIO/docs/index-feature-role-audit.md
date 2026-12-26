@@ -1,6 +1,6 @@
-# TROLL STODIO — index feature and role-permission audit
+# GALAXY STUDIO — index feature and role-permission audit
 
-Audited source: `GAME_TROLL_V46/index.html`, `server.js`, and `package.json` from the V46 Stage 34 permission revision. This report distinguishes frontend screens from server/database behavior; UI presence alone does not prove live deployment behavior.
+Audited source: `GALAXY_STUDIO_V46/index.html`, `server.js`, and `package.json` from the V46 Stage 34 permission revision. This report distinguishes frontend screens from server/database behavior; UI presence alone does not prove live deployment behavior.
 
 ## Role policy applied in this revision
 
