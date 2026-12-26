@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const club=fs.readFileSync(new URL('fixtures/club-legacy-stage358.fixture',import.meta.url),'utf8');
 const vip=fs.readFileSync(new URL('../vip.html',import.meta.url),'utf8');
 

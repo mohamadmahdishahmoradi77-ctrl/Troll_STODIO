@@ -1,6 +1,6 @@
-import test from 'node:test';
+import { test } from './helpers/legacy-page-test.mjs';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import fs from './helpers/legacy-page-test.mjs';
 const read=name=>fs.readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const server=read('server.js'),owner=read('owner.html'),admin=read('admin.html'),db=read('db.js');
 const createStart=server.indexOf("app.post('/api/admin/club/store-items',requireOwner");
